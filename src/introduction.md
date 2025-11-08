@@ -1,144 +1,151 @@
-# Introduction
+# 序言
 
-This book is the primary reference for the Rust programming language.
+> 文件：[introduction.md](https://github.com/gi-b716/reference/blob/master/src/introduction.md)\
+> 提交哈希：`e122eefff3fef362eb7e0c08fb7ffbf5f9461905`\
+> 译文更新日期：2025/11/8
+
+本参考手册是 Rust 编程语言的主要参考手册。
 
 > [!NOTE]
-> For known bugs and omissions in this book, see our [GitHub issues]. If you see a case where the compiler behavior and the text here do not agree, file an issue so we can think about which is correct.
+> 有关本参考手册中已知的错误和遗漏，请参阅我们的 [GitHub issues]。如果您发现编译器行为与此处的文本不一致的情况，请提出 issue 以便我们更正。
 
-## Rust releases
+## Rust 发行版
 
-Rust has a new language release every six weeks.
-The first stable release of the language was Rust 1.0.0, followed by Rust 1.1.0 and so on.
-Tools (`rustc`, `cargo`, etc.) and documentation ([Standard library], this book, etc.) are released with the language release.
+Rust 每六周发布一次新版本。
+该语言的第一个稳定版本是 Rust 1.0.0，其次是 Rust 1.1.0，依此类推。
+工具（`rustc`、`cargo` 等）和文档（[标准库]、本参考手册等）随语言发布一起发布。
 
-The latest release of this book, matching the latest Rust version, can always be found at <https://doc.rust-lang.org/reference/>.
-Prior versions can be found by adding the Rust version before the "reference" directory.
-For example, the Reference for Rust 1.49.0 is located at <https://doc.rust-lang.org/1.49.0/reference/>.
+本参考手册的最新版本与最新的 Rust 版本相匹配，总是可以在 <https://doc.rust-lang.org/reference/> 找到。
+可以通过在链接的“reference”段之前添加 Rust 版本来找到以前的版本。
+例如，Rust 1.49.0 的参考位于 <https://doc.rust-lang.org/1.49.0/reference/>。
 
-## What *The Reference* is not
+> [!NOTE]
+> 编者注：在翻译中保留了原文链接，本翻译项目有且仅有当前链接下的一个版本。
 
-This book does not serve as an introduction to the language.
-Background familiarity with the language is assumed.
-A separate [book] is available to help acquire such background familiarity.
+## 本参考手册不是什幺
 
-This book also does not serve as a reference to the [standard library] included in the language distribution.
-Those libraries are documented separately by extracting documentation attributes from their source code.
-Many of the features that one might expect to be language features are library features in Rust, so what you're looking for may be there, not here.
+本参考手册不作为该语言的介绍。
+本参考手册假设您熟悉该语言。
+有一本单独的[书]可以帮助您熟悉 Rust 编程语言。
 
-Similarly, this book does not usually document the specifics of `rustc` as a tool or of Cargo.
-`rustc` has its own [book][rustc book].
-Cargo has a [book][cargo book] that contains a [reference][cargo reference].
-There are a few pages such as [linkage] that still describe how `rustc` works.
+本参考手册也不作为 Rust 语言发行版中包含的[标准库]的参考资料。
+Rust 的库文档是从其源代码文件中提取的文档属性。
+很多人们认为的语言特性（features）实际上都是标准库提供的，因此您正在寻找的特性可能在那里，而不是在这里。
 
-This book also only serves as a reference to what is available in stable Rust.
-For unstable features being worked on, see the [Unstable Book].
+同样的，本参考手册通常不会记录 `rustc` 与 Cargo 的细节。
+`rustc` 有自己的 [rustc book]。
+Cargo 有一本 [cargo book]，其中包含 [cargo reference]。
+有一些页面（例如[链接]）仍然描述了 `rustc` 的工作原理。
 
-Rust compilers, including `rustc`, will perform optimizations.
-The reference does not specify what optimizations are allowed or disallowed.
-Instead, think of the compiled program as a black box.
-You can only probe by running it, feeding it input and observing its output.
-Everything that happens that way must conform to what the reference says.
+本参考手册仅作为稳定版 Rust 中可用内容的参考。
+对于正在开发的不稳定特性，请参阅 [Unstable Book]。
 
-## How to use this book
+Rust 编译器（包括 `rustc`）将执行编译优化。
+该参考手册不指定编译器如何优化。
+相反，我们将编译后的程序视为一个黑盒子。
+您只能通过运行它、向其提供输入并观察其输出来推断它的优化方式。
+所有编译器的优化效果与程序的运行结果都必须符合该参考手册的内容。
 
-This book does not assume you are reading this book sequentially.
-Each chapter generally can be read standalone, but will cross-link to other chapters for facets of the language they refer to, but do not discuss.
+## 如何使用这本参考手册
 
-There are two main ways to read this document.
+本参考手册并不假设您正在按顺序阅读。
+每一章通常可以独立阅读，但会交叉链接到其他章节以了解它们所相关的内容，但不进行讨论。
 
-The first is to answer a specific question.
-If you know which chapter answers that question, you can jump to that chapter in the table of contents.
-Otherwise, you can press `s` or click the magnifying glass on the top bar to search for keywords related to your question.
-For example, say you wanted to know when a temporary value created in a let statement is dropped.
-If you didn't already know that the [lifetime of temporaries] is defined in the [expressions chapter], you could search "temporary let" and the first search result will take you to that section.
+阅读本参考手册主要有两种方式。
 
-The second is to generally improve your knowledge of a facet of the language.
-In that case, just browse the table of contents until you see something you want to know more about, and just start reading.
-If a link looks interesting, click it, and read about that section.
+第一是回答一个具体问题。
+如果您知道哪一章回答了该问题，则可以跳到目录中的该章。
+否则，您可以按 `s` 键或单击顶部栏上的放大镜来搜索与您的问题相关的关键字。
+例如，假设您想知道在 let 语句中创建的临时值何时被销毁。
+如果您还不知道在[表达式]中定义了[临时对象的生命周期]，您可以搜索“temporary let”，第一个搜索结果将带您到该部分。
 
-That said, there is no wrong way to read this book. Read it however you feel helps you best.
+第二是全面提高您对语言某个方面的了解。
+在这种情况下，只需浏览目录，直到看到您想了解更多的内容，然后开始阅读。
+如果某个链接看起来很有趣，请单击它，然后阅读该部分的内容。
 
-### Conventions
+也就是说，阅读这本参考手册没有错误的方式。阅读您认为对您最有帮助的内容。
 
-Like all technical books, this book has certain conventions in how it displays information.
-These conventions are documented here.
+### 约定
 
-* Statements that define a term contain that term in *italics*.
-  Whenever that term is used outside of that chapter, it is usually a link to the section that has this definition.
+与所有技术书籍一样，本书在显示信息的方式上有一些约定。
+这些约定如下。
 
-  An *example term* is an example of a term being defined.
+* 定义术语的语句中，*术语*以斜体表示。
+  每当术语在其定义章节之外使用时，通常会有一个指向该术语定义部分的链接。
 
-* The main text describes the latest stable edition. Differences to previous editions are separated in edition blocks:
+  这是一个定义*示例术语*的示例。
+
+* 正文描述了最新的稳定版本，与以前版本的差异按版本块分开：
 
   > [!EDITION-2018]
-  > Before the 2018 edition, the behavior was this. As of the 2018 edition, the behavior is that.
+  > 在 2018 年版本之前，行为是这样的。2018 年版本后，行为变成了那样。
 
-* Notes that contain useful information about the state of the book or point out useful, but mostly out of scope, information are in note blocks.
+* 关于本手册状态的有用信息，或指出有用但大多超出本手册范围的信息，都注释于注释块中。
 
   > [!NOTE]
-  > This is an example note.
+  > 这是一个示例注释。
 
-* Example blocks show an example that demonstrates some rule or points out some interesting aspect. Some examples may have hidden lines which can be viewed by clicking the eye icon that appears when hovering or tapping the example.
+* 示例块包含了演示某些规则或指出某些有趣方面的示例。某些示例可能包含隐藏的行，可以通过单击悬停或点击示例时出现的眼睛图标来查看。
 
   > [!EXAMPLE]
-  > This is a code example.
+  > 这是一个代码块示例。
   > ```rust
   > println!("hello world");
   > ```
 
-* Warnings that show unsound behavior in the language or possibly confusing interactions of language features are in a special warning box.
+* 显示语言中不健全行为或可能令人困惑的语言特性的警告会显示在特殊的警告框中。
 
   > [!WARNING]
-  > This is an example warning.
+  > 这是一个示例警告。
 
-* Code snippets inline in the text are inside `<code>` tags.
+* 文本中的内联代码片段位于 `<code>` 标签内。
 
-  Longer code examples are in a syntax highlighted box that has controls for copying, executing, and showing hidden lines in the top right corner.
+  较长的代码示例位于语法高亮框中，该框的右上角有用于复制、执行和显示隐藏行的控件。
 
   ```rust
-  # // This is a hidden line.
+  # // 这是一个隐藏行
   fn main() {
       println!("This is a code example");
   }
   ```
 
-  All examples are written for the latest edition unless otherwise stated.
+  除非另有说明，所有示例都是为最新版本编写的。
 
-* The grammar and lexical productions are described in the [Notation] chapter.
+* 语法和词法产生式在[表义符]章节中描述。
 
 r[example.rule.label]
-* Rule identifiers appear before each language rule enclosed in square brackets. These identifiers provide a way to refer to and link to a specific rule in the language ([e.g.][example rule]). The rule identifier uses periods to separate sections from most general to most specific ([destructors.scope.nesting.function-body] for example). On narrow screens, the rule name will collapse to display `[*]`.
+* 规则标识符出现在用方括号括起来的每个语言规则之前。这些标识符提供了一种引用和链接到语言中特定规则的方法（[示例]）。规则标识符使用句点将部分从最通用到最具体进行分隔（例如 [destructors.scope.nesting.function-body]）。在窄屏幕上，规则名称将折叠显示为 `[*]`。
 
-  The rule name can be clicked to link to that rule.
+  可以单击规则名称以链接到该规则。
 
   > [!WARNING]
-  > The organization of the rules is currently in flux. For the time being, these identifier names are not stable between releases, and links to these rules may fail if they are changed. We intend to stabilize these once the organization has settled so that links to the rule names will not break between releases.
+  > 规则的组织目前正在变化中。暂时，这些标识符名称在发行版之间不稳定，如果更改这些规则，指向这些规则的链接可能会失败。我们打算在组织确定后固定这些标识符，以便指向规则名称的链接不会在发行版之间中断。
 
-* Rules that have associated tests will include a `Tests` link below them (on narrow screens, the link is `[T]`). Clicking the link will pop up a list of tests, which can be clicked to view the test. For example, see [input.encoding.utf8].
+* 具有关联测试的规则将在其下方包含一个 `Tests` 链接（在窄屏幕上，链接为 `[T]`）。单击该链接将弹出一个测试列表，可以单击这些测试以查看测试。例如，请参阅 [input.encoding.utf8]。
 
-  Linking rules to tests is an ongoing effort. See the [Test summary](test-summary.md) chapter for an overview.
+  将规则链接到测试是一项正在进行的工作。有关概述，请参阅[测试概要](test-summary.md)章节。
 
-## Contributing
+## 贡献
 
-We welcome contributions of all kinds.
+我们欢迎各种形式的贡献。
 
-You can contribute to this book by opening an issue or sending a pull request to [the Rust Reference repository].
-If this book does not answer your question, and you think its answer is in scope of it, please do not hesitate to [file an issue] or ask about it in the `t-lang/doc` stream on [Zulip].
-Knowing what people use this book for the most helps direct our attention to making those sections the best that they can be.
-And of course, if you see anything that is wrong or is non-normative but not specifically called out as such, please also [file an issue].
+您可以通过在 [the Rust Reference repository] 开启 issue 或发送 pull request 来为本参考手册做出贡献。
+如果本参考手册没有回答您的问题，并且您认为答案在其范围内，请不要犹豫，[提出 issue]或在 [Zulip] 的 `t-lang/doc` 流中询问。
+了解人们最常使用本参考手册做什么有助于我们将注意力集中在使这些部分尽可能完善上。
+当然，如果您发现任何错误或非规范性的内容但没有特别指出，也请[提出 issue]。
 
-[book]: ../book/index.html
+[书]: ../book/index.html
 [github issues]: https://github.com/rust-lang/reference/issues
-[standard library]: std
+[标准库]: std
 [the Rust Reference repository]: https://github.com/rust-lang/reference/
 [Unstable Book]: https://doc.rust-lang.org/nightly/unstable-book/
 [cargo book]: ../cargo/index.html
 [cargo reference]: ../cargo/reference/index.html
-[example rule]: example.rule.label
-[expressions chapter]: expressions.html
-[file an issue]: https://github.com/rust-lang/reference/issues
-[lifetime of temporaries]: expressions.html#temporaries
-[linkage]: linkage.html
+[示例]: example.rule.label
+[表达式]: expressions.html
+[提出 issue]: https://github.com/rust-lang/reference/issues
+[临时对象的生命周期]: expressions.html#temporaries
+[链接]: linkage.html
 [rustc book]: ../rustc/index.html
-[Notation]: notation.md
+[表义符]: notation.md
 [Zulip]: https://rust-lang.zulipchat.com/#narrow/stream/237824-t-lang.2Fdoc
